@@ -1,0 +1,147 @@
+﻿@model VetCareAG.Models.Consultation
+
+@{
+    ViewData["Title"] = "Ajouter une consultation";
+}
+
+<h1>Ajouter une consultation</h1>
+
+<hr />
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+
+        <label asp-for="AnimalId" class="form-label">
+            Animal
+        </label>
+
+        <select asp-for="AnimalId"
+                asp-items="ViewBag.AnimalId"
+                class="form-select">
+
+            <option value="">
+                -- Sélectionner un animal --
+            </option>
+
+        </select>
+
+        <span asp-validation-for="AnimalId"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="VeterinaireId" class="form-label">
+            Vétérinaire
+        </label>
+
+        <select asp-for="VeterinaireId"
+                asp-items="ViewBag.VeterinaireId"
+                class="form-select">
+
+            <option value="">
+                -- Sélectionner un vétérinaire --
+            </option>
+
+        </select>
+
+        <span asp-validation-for="VeterinaireId"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="DateConsultation" class="form-label">
+            Date et heure de consultation
+        </label>
+
+        <input asp-for="DateConsultation"
+               type="datetime-local"
+               class="form-control" />
+
+        <span asp-validation-for="DateConsultation"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="Motif" class="form-label">
+            Motif
+        </label>
+
+        <input asp-for="Motif"
+               class="form-control" />
+
+        <span asp-validation-for="Motif"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="Diagnostic" class="form-label">
+            Diagnostic
+        </label>
+
+        <textarea asp-for="Diagnostic"
+                  class="form-control"
+                  rows="3"></textarea>
+
+        <span asp-validation-for="Diagnostic"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="Traitement" class="form-label">
+            Traitement
+        </label>
+
+        <textarea asp-for="Traitement"
+                  class="form-control"
+                  rows="3"></textarea>
+
+        <span asp-validation-for="Traitement"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="Statut" class="form-label">
+            Statut
+        </label>
+
+        <select asp-for="Statut"
+                asp-items="Html.GetEnumSelectList<VetCareAG.Models.StatutConsultation>()"
+                class="form-select">
+        </select>
+
+        <span asp-validation-for="Statut"
+              class="text-danger"></span>
+
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Enregistrer
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Retour à la liste
+    </a>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

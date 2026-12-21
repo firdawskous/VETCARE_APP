@@ -1,0 +1,110 @@
+﻿@model IEnumerable<VetCareAG.Models.Consultation>
+
+@{
+    ViewData["Title"] = "Liste des consultations";
+}
+
+<h1>Liste des consultations</h1>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    + Ajouter une consultation
+</a>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Animal</th>
+                <th>Vétérinaire</th>
+                <th>Motif</th>
+                <th>Diagnostic</th>
+                <th>Traitement</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+                        @item.DateConsultation.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+
+                    <td>@item.Animal.Nom</td>
+
+                    <td>
+                        @item.Veterinaire.Nom
+                        @item.Veterinaire.Prenom
+                    </td>
+
+                    <td>@item.Motif</td>
+
+                    <td>@(item.Diagnostic ?? "Non renseigné")</td>
+
+                    <td>@(item.Traitement ?? "Non renseigné")</td>
+
+                    <td>
+
+                        @if (item.Statut.ToString() == "Planifiee")
+                        {
+                            <span class="badge bg-primary">
+                                Planifiée
+                            </span>
+                        }
+                        else if (item.Statut.ToString() == "Terminee")
+                        {
+                            <span class="badge bg-success">
+                                Terminée
+                            </span>
+                        }
+                        else if (item.Statut.ToString() == "Annulee")
+                        {
+                            <span class="badge bg-danger">
+                                Annulée
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @item.Statut
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning mb-1">
+                            Modifier
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger mb-1">
+                            Supprimer
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@if (!Model.Any())
+{
+    <p>Aucune consultation enregistrée.</p>
+}

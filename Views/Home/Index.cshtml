@@ -1,0 +1,230 @@
+﻿@model VetCareAG.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<!-- Message de bienvenue -->
+
+<div class="dashboard-banner mb-4">
+
+    <h1>
+        <i class="bi bi-heart-pulse-fill"></i>
+        Bienvenue sur VetCareAG
+    </h1>
+
+    <p>
+        Gérez votre clinique vétérinaire en toute simplicité.
+    </p>
+
+</div>
+
+<h2 class="dashboard-title mb-4">
+    Tableau de bord
+</h2>
+
+<!-- Cartes statistiques -->
+
+<div class="row g-4 mb-5">
+
+    <!-- Propriétaires -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <div class="stat-card stat-blue">
+
+            <i class="bi bi-people-fill stat-icon"></i>
+
+            <h2>@Model.NombreProprietaires</h2>
+
+            <h5>Propriétaires</h5>
+
+            <hr />
+
+            <a asp-controller="Proprietaires"
+               asp-action="Index">
+                Voir la liste
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Vétérinaires -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <div class="stat-card stat-green">
+
+            <i class="bi bi-person-badge-fill stat-icon"></i>
+
+            <h2>@Model.NombreVeterinaires</h2>
+
+            <h5>Vétérinaires</h5>
+
+            <hr />
+
+            <a asp-controller="Veterinaires"
+               asp-action="Index">
+                Voir la liste
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Animaux -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <div class="stat-card stat-purple">
+
+            <i class="bi bi-heart-fill stat-icon"></i>
+
+            <h2>@Model.NombreAnimaux</h2>
+
+            <h5>Animaux</h5>
+
+            <hr />
+
+            <a asp-controller="Animaux"
+               asp-action="Index">
+                Voir la liste
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Consultations -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <div class="stat-card stat-orange">
+
+            <i class="bi bi-calendar-check-fill stat-icon"></i>
+
+            <h2>@Model.NombreConsultations</h2>
+
+            <h5>Consultations</h5>
+
+            <hr />
+
+            <a asp-controller="Consultations"
+               asp-action="Index">
+                Voir la liste
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Suivi des consultations -->
+
+<h2 class="dashboard-title mb-4">
+    Suivi des consultations
+</h2>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-6">
+
+        <div class="status-card status-planned">
+
+            <i class="bi bi-calendar-event"></i>
+
+            <h2>@Model.ConsultationsPlanifiees</h2>
+
+            <h5>Consultations planifiées</h5>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="status-card status-completed">
+
+            <i class="bi bi-check-circle-fill"></i>
+
+            <h2>@Model.ConsultationsTerminees</h2>
+
+            <h5>Consultations terminées</h5>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Actions rapides -->
+
+<h2 class="dashboard-title mb-4">
+    Actions rapides
+</h2>
+
+<div class="row g-3 mb-5">
+
+    <div class="col-md-6 col-lg-3">
+
+        <a asp-controller="Proprietaires"
+           asp-action="Create"
+           class="quick-action">
+
+            <i class="bi bi-person-plus-fill"></i>
+
+            Ajouter un propriétaire
+
+        </a>
+
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+
+        <a asp-controller="Veterinaires"
+           asp-action="Create"
+           class="quick-action">
+
+            <i class="bi bi-person-plus-fill"></i>
+
+            Ajouter un vétérinaire
+
+        </a>
+
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+
+        <a asp-controller="Animaux"
+           asp-action="Create"
+           class="quick-action">
+
+            <i class="bi bi-plus-circle-fill"></i>
+
+            Ajouter un animal
+
+        </a>
+
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+
+        <a asp-controller="Consultations"
+           asp-action="Create"
+           class="quick-action">
+
+            <i class="bi bi-calendar-plus-fill"></i>
+
+            Ajouter une consultation
+
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - VetCareAG</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Style de notre application -->
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/VetCareAG.styles.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- Menu de navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark vetcare-navbar shadow-sm">
+
+            <div class="container-fluid">
+
+                <!-- Nom de l'application -->
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <i class="bi bi-heart-pulse-fill"></i>
+                    VetCareAG
+
+                </a>
+
+                <!-- Bouton pour les petits écrans -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal"
+                        aria-expanded="false"
+                        aria-label="Afficher le menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="menuPrincipal">
+
+                    <ul class="navbar-nav me-auto">
+
+                        <!-- Accueil -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                <i class="bi bi-house-door"></i>
+                                Accueil
+
+                            </a>
+                        </li>
+
+                        <!-- Propriétaires -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Proprietaires"
+                               asp-action="Index">
+
+                                <i class="bi bi-people"></i>
+                                Propriétaires
+
+                            </a>
+                        </li>
+
+                        <!-- Vétérinaires -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Veterinaires"
+                               asp-action="Index">
+
+                                <i class="bi bi-person-badge"></i>
+                                Vétérinaires
+
+                            </a>
+                        </li>
+
+                        <!-- Animaux -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Animaux"
+                               asp-action="Index">
+
+                                <i class="bi bi-heart"></i>
+                                Animaux
+
+                            </a>
+                        </li>
+
+                        <!-- Consultations -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Consultations"
+                               asp-action="Index">
+
+                                <i class="bi bi-calendar-check"></i>
+                                Consultations
+
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Contenu principal -->
+    <div class="container mt-4">
+
+        <main role="main" class="pb-3">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="border-top footer text-muted">
+
+        <div class="container">
+
+            &copy; @DateTime.Now.Year - VetCareAG |
+            Gestion d'une clinique vétérinaire
+
+        </div>
+
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

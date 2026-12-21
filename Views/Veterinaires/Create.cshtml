@@ -1,0 +1,64 @@
+﻿@model VetCareAG.Models.Veterinaire
+
+@{
+    ViewData["Title"] = "Ajouter un vétérinaire";
+}
+
+<h1>Ajouter un vétérinaire</h1>
+
+
+<hr />
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Nom">Nom</label>
+        <input asp-for="Nom" class="form-control" />
+        <span asp-validation-for="Nom"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Prenom">Prénom</label>
+        <input asp-for="Prenom" class="form-control" />
+        <span asp-validation-for="Prenom"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Telephone">Téléphone</label>
+        <input asp-for="Telephone" class="form-control" />
+        <span asp-validation-for="Telephone"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Specialite">Spécialité</label>
+        <input asp-for="Specialite" class="form-control" />
+        <span asp-validation-for="Specialite"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Enregistrer
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Retour à la liste
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

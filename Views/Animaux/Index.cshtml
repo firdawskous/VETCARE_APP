@@ -1,0 +1,65 @@
+﻿@model IEnumerable<VetCareAG.Models.Animal>
+
+@{
+    ViewData["Title"] = "Liste des animaux";
+}
+
+<h1>Liste des animaux</h1>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    + Ajouter un animal
+</a>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Espèce</th>
+            <th>Race</th>
+            <th>Date de naissance</th>
+            <th>Propriétaire</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nom</td>
+                <td>@item.Espece</td>
+                <td>@item.Race</td>
+
+                <td>
+                    @item.DateNaissance.ToString("dd/MM/yyyy")
+                </td>
+
+                <td>
+                    @item.Proprietaire.Nom
+                    @item.Proprietaire.Prenom
+                </td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning">
+                        Modifier
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+
+@if (!Model.Any())
+{
+    <p>Aucun animal enregistré.</p>
+}
